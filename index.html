@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Wonderful Sister</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            margin: 40px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hearts-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .heart {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            position: relative;
+            transform: rotate(-45deg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .heart:nth-child(1) { animation-delay: 0s; }
+        .heart:nth-child(2) { animation-delay: 0.5s; }
+        .heart:nth-child(3) { animation-delay: 1s; }
+        .heart:nth-child(4) { animation-delay: 1.5s; }
+        .heart:nth-child(5) { animation-delay: 2s; }
+        .heart:nth-child(6) { animation-delay: 2.5s; }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart:before {
+            top: -40px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 40px;
+            top: 0;
+        }
+
+        .heart:hover {
+            transform: rotate(-45deg) scale(1.2);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(-45deg) translateY(0px); }
+            50% { transform: rotate(-45deg) translateY(-20px); }
+        }
+
+        .message-display {
+            min-height: 200px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 700px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .message-text {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: #333;
+            line-height: 1.8;
+            font-style: italic;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .message-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .instruction {
+            text-align: center;
+            color: white;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin: 20px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            animation: sparkleAnim 1s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .heart {
+                width: 60px;
+                height: 60px;
+            }
+
+            .heart:before,
+            .heart:after {
+                width: 60px;
+                height: 60px;
+            }
+
+            .heart:before {
+                top: -30px;
+            }
+
+            .heart:after {
+                left: 30px;
+            }
+
+            .message-display {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💖 For My Angelic Myzzi Baby 💖</h1>
+        <p class="instruction">Click on the hearts to reveal My messages for u Thangam</p>
+        
+        <div class="hearts-container">
+            <div class="heart" data-index="0"></div>
+            <div class="heart" data-index="1"></div>
+            <div class="heart" data-index="2"></div>
+            <div class="heart" data-index="3"></div>
+            <div class="heart" data-index="4"></div>
+            <div class="heart" data-index="5"></div>
+        </div>
+
+        <div class="message-display">
+            <p class="message-text" id="messageText">Click a heart to see how much you mean to me raani...</p>
+        </div>
+    </div>
+
+    <script>
+        const messages = [
+            "You are the greatest blessing in my life, My chellam Your presence makes every day brighter!",
+            "Having you as my sister is like having the greatest power to achieve anything without a single pressure ma 💕",
+            "You are my forever love, my constant support, and my source of endless hapiness. I'm so grateful for you baby!",
+            "My Baby, you are one of the kindest souls I know. Your compassion and love inspire me every single day my baby.",
+            "Allah blessed me beyond measure when He gave me you as my sister and my baby. You are truly a gift!",
+            "Your strength, wisdom, and beautiful heart make me so proud to call you me as your brother.",
+            "Through every storm and sunny day, you've been there. ou are the best and amazing sister you are!",
+            "My childhood could have brighter because of you, but my adulthood is unbelievable with you by my side.",
+            "You deserve all the happiness in the world, raani. Your beautiful spirit touches everyone around you!",
+            "No matter where life takes us, you'll always be my first love and my priorit. I love you endlessly!",
+            "You make the world a better place just by being in it. Mwwwahhhh for my baby",
+            "Your love, your laughter, and your light are irreplaceable. I'm blessed to have this life with you!",
+            "Thangam, you are a treasure beyond words. Your kindness knows no bounds and your heart is pure gem.",
+            "Every memory with you is precious, and every moment together is a gift. You mean the world to me!",
+            "You're not just my sister, you're my inspiration, my confidant, and my love. I love you so much!"
+        ];
+
+        const hearts = document.querySelectorAll('.heart');
+        const messageText = document.getElementById('messageText');
+        let usedMessages = [];
+
+        function createSparkles(x, y) {
+            const sparkles = ['✨', '💫', '⭐', '🌟', '💖'];
+            for (let i = 0; i < 5; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                
+                const tx = (Math.random() - 0.5) * 200;
+                const ty = (Math.random() - 0.5) * 200;
+                sparkle.style.setProperty('--tx', tx + 'px');
+                sparkle.style.setProperty('--ty', ty + 'px');
+                
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        function getRandomMessage() {
+            if (usedMessages.length === messages.length) {
+                usedMessages = [];
+            }
+            
+            let availableMessages = messages.filter((msg, index) => !usedMessages.includes(index));
+            let randomIndex = Math.floor(Math.random() * availableMessages.length);
+            let messageIndex = messages.indexOf(availableMessages[randomIndex]);
+            
+            usedMessages.push(messageIndex);
+            return messages[messageIndex];
+        }
+
+        hearts.forEach(heart => {
+            heart.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                
+                createSparkles(x, y);
+                
+                messageText.classList.remove('show');
+                
+                setTimeout(() => {
+                    messageText.textContent = getRandomMessage();
+                    messageText.classList.add('show');
+                }, 300);
+            });
+        });
+
+        setTimeout(() => {
+            messageText.classList.add('show');
+        }, 500);
+    </script>
+</body>
+</html>
